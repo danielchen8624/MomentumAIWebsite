@@ -164,7 +164,7 @@ export default function App() {
 
               <div className="metaRow">
                 <span className="meta">
-                  <Lock size={14} /> No public calendar content here
+                  <Lock size={14} /> Nothing changes until you approve
                 </span>
                 <span className="meta">
                   <Zap size={14} /> Built for last-minute change
