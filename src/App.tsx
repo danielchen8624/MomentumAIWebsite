@@ -196,7 +196,7 @@ export default function App() {
                       {status === "ok"
                         ? `As of ${today}`
                         : status === "loading"
-                        ? "Fetching…"
+                        ? "Fetching data..."
                         : ""}
                     </div>
                   </div>
