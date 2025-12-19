@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { Send } from "lucide-react";
+
 import {
   CalendarDays,
   ArrowRight,
@@ -125,7 +127,7 @@ export default function App() {
             <a href="#how">How it works</a>
             <a href="#engine">Engine</a>
             <a href="#waitlist" className="btn btnGhost">
-              Join waitlist <ArrowRight size={16} />
+              Join waitlist <Send size={18} />
             </a>
           </nav>
         </div>
@@ -336,7 +338,7 @@ export default function App() {
               >
                 <input className="input" name="email" type="email" required placeholder="you@domain.com" />
                 <button className="btn btnPrimary" type="submit">
-                  Join waitlist <ArrowRight size={16} />
+                  Join waitlist <Send size={16} />
                 </button>
               </form>
 
