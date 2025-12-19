@@ -158,7 +158,7 @@ export default function App() {
                   Get early access <ArrowRight size={16} />
                 </a>
                 <a className="btn btnGhost" href="#engine">
-                  See how it thinksff
+                  See how it thinks
                 </a>
               </div>
 
