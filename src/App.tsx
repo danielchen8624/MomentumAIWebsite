@@ -149,9 +149,8 @@ export default function App() {
               <h1 className="h1">Momentum knows you can't put rules on people.</h1>
 
               <p className="lead">
-                Traditional reschedulers assume every day is stable. Momentum assumes volatility: deadlines,
-                exams, low-energy days, interruptions. You set what must stay. It proposes conflict-free reschedules
-                you approve.
+                Traditional reschedulers assume every day is stable. Momentum knows deadlines,
+                exams, low-energy days, interruptions.
               </p>
 
               <div className="ctaRow">
@@ -266,7 +265,7 @@ export default function App() {
           <div className="container">
             <h2 className="h2">Constraints + scoring, not rigid rules</h2>
             <p className="sub">
-              Rules break the moment your week gets messy. Constraints define what must be true; scoring expresses
+              Rules break the moment your week gets messy. Constraints define what must be true, and scoring expresses
               what you prefer.
             </p>
 
@@ -306,7 +305,7 @@ export default function App() {
               <div>
                 <h2 className="h2">Join the waitlist</h2>
                 <p className="sub">
-                  Early access is for people who want the constraint-first approach — and will tell us when it fails.
+                  Be among the first to board the vessel into the future of productivity.
                 </p>
               </div>
 
