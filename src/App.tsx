@@ -109,6 +109,9 @@ export default function App() {
     };
   }, []);
 
+console.log("PUBLIC_SITE_URL:", import.meta.env.VITE_PUBLIC_SITE_URL); ///////////////// delete
+console.log("SUPABASE_URL:", import.meta.env.VITE_SUPABASE_URL); ///////////////////  delete
+
   return (
     <div className="page">
       <header className="topbar">
@@ -320,19 +323,22 @@ export default function App() {
 
                   localStorage.setItem("pending_waitlist_email", email);
 
-                  const { error } = await supabase.auth.signInWithOtp({
-                    email,
-                    options: {
-                      emailRedirectTo: `${window.location.origin}${window.location.pathname}#waitlist`,
-                    },
-                  });
+                  const { data, error } = await supabase.auth.signInWithOtp({
+  email,
+  options: {
+    emailRedirectTo: `${import.meta.env.VITE_PUBLIC_SITE_URL}/#waitlist`,
+  },
+});
 
-                  if (error) {
-                    setWaitlistNotice(error.message);
-                    return;
-                  }
+console.log("OTP result:", { data, error });
 
-                  setWaitlistNotice("Verification email sent! check your inbox to confirm. Thank you for joining the waitlist!");
+if (error) {
+  setWaitlistNotice(`OTP error: ${error.message}`);
+  return;
+}
+
+setWaitlistNotice("Email requested. Check inbox + spam.");
+
                 }}
               >
                 <input className="input" name="email" type="email" required placeholder="you@domain.com" />
