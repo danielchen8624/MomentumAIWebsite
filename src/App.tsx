@@ -109,9 +109,6 @@ export default function App() {
     };
   }, []);
 
-console.log("PUBLIC_SITE_URL:", import.meta.env.VITE_PUBLIC_SITE_URL); ///////////////// delete
-console.log("SUPABASE_URL:", import.meta.env.VITE_SUPABASE_URL); ///////////////////  delete
-
   return (
     <div className="page">
       <header className="topbar">
@@ -321,24 +318,20 @@ console.log("SUPABASE_URL:", import.meta.env.VITE_SUPABASE_URL); ///////////////
                   const fd = new FormData(form);
                   const email = String(fd.get("email") || "").trim();
 
-                  localStorage.setItem("pending_waitlist_email", email);
+                  const { error: insertErr } = await supabase.from("waitlist").insert({ email });
+                  if (insertErr) {
+                    setWaitlistNotice(insertErr.message);
+                    return;
+                  }
 
-                  const { data, error } = await supabase.auth.signInWithOtp({
-  email,
-  options: {
-    emailRedirectTo: `${import.meta.env.VITE_PUBLIC_SITE_URL}/#waitlist`,
-  },
-});
+                  const { data: newCount, error: countErr } = await supabase.rpc("get_waitlist_count");
+                  if (!countErr) {
+                    const n = Number(newCount);
+                    if (Number.isFinite(n)) setCount(Math.max(0, Math.floor(n)));
+                    setStatus("ok");
+                  }
 
-console.log("OTP result:", { data, error });
-
-if (error) {
-  setWaitlistNotice(`OTP error: ${error.message}`);
-  return;
-}
-
-setWaitlistNotice("Email requested. Check inbox + spam.");
-
+                  setWaitlistNotice("You’re on the waitlist.");
                 }}
               >
                 <input className="input" name="email" type="email" required placeholder="you@domain.com" />
